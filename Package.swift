@@ -301,8 +301,11 @@ let package = Package(
 
         .binaryTarget(
             name: "Libmpv",
-            url: "https://github.com/NuvioMedia/MPVKit/releases/download/0.41.0-n8.1.2-nuvio.2/Libmpv.xcframework.zip",
-            checksum: "d2abcf546c715fc9dd740ac0a5ddfa88b002a3a41c91f2f9df1938924895a3ad"
+            // tvOS fix: NuvioMedia fork release 0.41.0-n8.1.2-nuvio.2 ships iOS+macOS slices ONLY
+            // (no tvOS) -> "no library for this platform" when building NuvioTV. Official mpvkit
+            // release includes tvOS. Trade-off: loses the fork's iOS AudioUnit crash guard.
+            url: "https://github.com/mpvkit/MPVKit/releases/download/0.41.0-n8.1.2/Libmpv.xcframework.zip",
+            checksum: "b860cd793d4471e3d30370bc36385b845419328d5b6bf9bee1d995abd0d6146d"
         ),
         //AUTO_GENERATE_TARGETS_END//
     ]
